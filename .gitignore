@@ -1,0 +1,44 @@
+# Build output
+.pio/
+.build/
+__pycache__/
+*.pyc
+
+# libFuzzer names each find after the kind of failure it is. test/fuzz/corpus/
+# is the opposite of these and IS tracked: an input that broke a parser once has
+# to be replayed on every run afterwards.
+crash-*
+leak-*
+timeout-*
+oom-*
+slow-unit-*
+
+# KiCad: regenerated on open, or personal to one machine. .history/ is A GIT
+# REPOSITORY OF ITS OWN -- tracking it would add an empty gitlink, not history.
+*-backups/
+.history/
+fp-info-cache
+*.kicad_prl
+*.lck
+_autosave-*
+*-bak
+*-drc.rpt
+*-erc.rpt
+
+# 17 MB of manufacturer PDFs. The two module schematics beside this directory
+# are small, are the only written source for constants the firmware commits to,
+# and are tracked.
+hardware/datasheets/components/
+
+# Editor, OS and agent scratch. .mcp.json additionally carries an absolute path
+# into one developer's home directory, and CLAUDE.md is instructions for an
+# assistant rather than anything the board or the firmware needs.
+.DS_Store
+CLAUDE.md
+.vscode/
+.claude/
+.playwright-mcp/
+.mcp.json
+
+# No rule for gerbers, drill files or the placement list: when the board is
+# ordered those go into hardware/production/ and are committed.

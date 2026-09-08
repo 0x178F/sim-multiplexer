@@ -1,0 +1,484 @@
+(footprint "L-KLS1-SIM-030-6P-1-R"
+	(version 20240108)
+	(generator "konnect-extract")
+		(layer "F.Cu")
+		
+		(at 361.83 5.67 180)
+		(property "Reference" "REF**"
+			(at -0.67 4.67 0)
+			(unlocked yes)
+			(layer "F.SilkS")
+			
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Value" "SIM_Card"
+			(at 4.8 9.7 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "SIM Card"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "*SIM*Card*Holder*")
+		
+		(sheetname "/SIM_SLOT/")
+		(sheetfile "SIM_SLOT_sch.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start 21.7 1.6)
+			(end 21.7 -1.6)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			
+		)
+		(fp_line
+			(start 21.7 -1.6)
+			(end 20 -1.6)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			
+		)
+		(fp_line
+			(start 20 1.6)
+			(end 21.7 1.6)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			
+		)
+		(fp_line
+			(start 20 1.6)
+			(end 20 5.34)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			
+		)
+		(fp_line
+			(start 20 -1.6)
+			(end 20 -22)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			
+		)
+		(fp_line
+			(start 0.9 5.34)
+			(end 20 5.34)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			
+		)
+		(fp_line
+			(start 0.9 1.6)
+			(end 0.9 5.34)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			
+		)
+		(fp_line
+			(start 0.9 -1.6)
+			(end 0.9 -22)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			
+		)
+		(fp_line
+			(start 0.9 -1.6)
+			(end -0.9 -1.6)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			
+		)
+		(fp_line
+			(start 0.9 -22)
+			(end 20 -22)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			
+		)
+		(fp_line
+			(start -0.9 1.6)
+			(end 0.9 1.6)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			
+		)
+		(fp_line
+			(start -0.9 -1.6)
+			(end -0.9 1.6)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			
+		)
+		(fp_circle
+			(center 15.2 2.2)
+			(end 15.2 1.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			
+		)
+		(fp_circle
+			(center 15.2 -7.3)
+			(end 15.2 -8)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			
+		)
+		(fp_circle
+			(center 11.3 2.2)
+			(end 11.3 1.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			
+		)
+		(fp_circle
+			(center 11.3 -7.3)
+			(end 11.3 -8)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			
+		)
+		(fp_circle
+			(center 7.4 2.2)
+			(end 7.4 1.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			
+		)
+		(fp_circle
+			(center 7.4 -7.3)
+			(end 7.4 -8)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			
+		)
+		(fp_text user "C1"
+			(at 13.83 -24.33 270)
+			(unlocked yes)
+			(layer "F.SilkS")
+			
+			(effects
+				(font
+					(size 0.7 0.7)
+					(thickness 0.1)
+				)
+				(justify left bottom)
+			)
+		)
+		(fp_text user "C5"
+			(at 12.7 -24.33 270)
+			(unlocked yes)
+			(layer "F.SilkS")
+			
+			(effects
+				(font
+					(size 0.7 0.7)
+					(thickness 0.1)
+				)
+				(justify left bottom)
+			)
+		)
+		(fp_text user "C2"
+			(at 11.3 -22.4 270)
+			(unlocked yes)
+			(layer "F.SilkS")
+			
+			(effects
+				(font
+					(size 0.7 0.7)
+					(thickness 0.1)
+				)
+				(justify left bottom)
+			)
+		)
+		(fp_text user "C6"
+			(at 10 -22.4 270)
+			(unlocked yes)
+			(layer "F.SilkS")
+			
+			(effects
+				(font
+					(size 0.7 0.7)
+					(thickness 0.1)
+				)
+				(justify left bottom)
+			)
+		)
+		(fp_text user "C3"
+			(at 8.8 -22.4 270)
+			(unlocked yes)
+			(layer "F.SilkS")
+			
+			(effects
+				(font
+					(size 0.7 0.7)
+					(thickness 0.1)
+				)
+				(justify left bottom)
+			)
+		)
+		(fp_text user "C7"
+			(at 7.5 -22.4 270)
+			(unlocked yes)
+			(layer "F.SilkS")
+			
+			(effects
+				(font
+					(size 0.7 0.7)
+					(thickness 0.1)
+				)
+				(justify left bottom)
+			)
+		)
+		(fp_text user "SW1"
+			(at 6.2 -22.4 270)
+			(unlocked yes)
+			(layer "F.SilkS")
+			
+			(effects
+				(font
+					(size 0.6 0.6)
+					(thickness 0.1)
+				)
+				(justify left bottom)
+			)
+		)
+		(fp_text user "SW2"
+			(at 4.9 -22.4 270)
+			(unlocked yes)
+			(layer "F.SilkS")
+			
+			(effects
+				(font
+					(size 0.6 0.6)
+					(thickness 0.1)
+				)
+				(justify left bottom)
+			)
+		)
+		(fp_text user "${REFERENCE}"
+			(at -0.67 4.67 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" np_thru_hole circle
+			(at 3.41 -0.92 270)
+			(size 1.2 1.2)
+			(drill 1.2)
+			(layers "*.Cu" "*.Mask")
+			
+		)
+		(pad "" np_thru_hole circle
+			(at 17.41 -0.92 270)
+			(size 1.2 1.2)
+			(drill 1.2)
+			(layers "*.Cu" "*.Mask")
+			
+		)
+		(pad "1" smd rect
+			(at 13.44 -20.7 270)
+			(size 2.3 0.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+			(pinfunction "VCC")
+			(pintype "power_in")
+			(thermal_bridge_angle 45)
+			
+		)
+		(pad "2" smd rect
+			(at 10.9 -20.7 270)
+			(size 2.3 0.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+			(pinfunction "RST")
+			(pintype "input")
+			(thermal_bridge_angle 45)
+			
+		)
+		(pad "3" smd rect
+			(at 8.36 -20.7 270)
+			(size 2.3 0.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+			(pinfunction "CLK")
+			(pintype "input")
+			(thermal_bridge_angle 45)
+			
+		)
+		(pad "5" smd rect
+			(at 12.17 -20.7 270)
+			(size 2.3 0.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+			(pinfunction "GND")
+			(pintype "power_in")
+			(thermal_bridge_angle 45)
+			
+		)
+		(pad "6" smd rect
+			(at 9.63 -20.7 270)
+			(size 2.3 0.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+			(pinfunction "VPP")
+			(pintype "input")
+			(thermal_bridge_angle 45)
+			
+		)
+		(pad "7" smd rect
+			(at 7.09 -20.7 270)
+			(size 2.3 0.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+			(pinfunction "I/O")
+			(pintype "bidirectional")
+			(thermal_bridge_angle 45)
+			
+		)
+		(pad "5" smd rect
+			(at 0 0 270)
+			(size 2.95 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+		)
+		(pad "5" smd rect
+			(at 20.83 0 270)
+			(size 2.95 1.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+		)
+		(pad "SW1" smd rect
+			(at 5.82 -20.7 270)
+			(size 2.3 0.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+			(pinfunction "SW1")
+			(pintype "passive")
+			(thermal_bridge_angle 45)
+			
+		)
+		(pad "SW2" smd rect
+			(at 4.55 -20.7 270)
+			(size 2.3 0.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+			(pinfunction "SW2")
+			(pintype "passive")
+			(thermal_bridge_angle 45)
+			
+		)
+		(embedded_fonts no)
+		(model "C:/Program Files/KiCad/step/47553-0001.stp"
+			(offset
+				(xyz 36.25 19.5 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -180)
+			)
+		)
+	)

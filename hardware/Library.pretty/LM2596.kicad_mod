@@ -1,0 +1,179 @@
+(footprint "LM2596"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 2.64 -1.77 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "d13c61d9-5da6-4c79-bf7d-4279b8808c08")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "LM2596 DC-DC"
+		(at 0 1 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "c5db9807-1b3a-4795-8547-bb0cf2003eac")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f5f79181-4cec-4a4c-8e48-b778fd902f57")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f742b8f3-c802-43e3-b1b6-4cfb10b2b19c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(sheetname "/")
+	(sheetfile "X512_A_R1.0.kicad_sch")
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -0.3 -0.3)
+		(end 43.5 21.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "0d60c167-d1e8-486e-b90e-3b506755c7c5")
+	)
+	(fp_text user "IN+"
+		(at 4 2.7 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "5a950d88-1068-4b3f-afbb-e570ad1ecddc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "IN-"
+		(at 4 19.7 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "07dcc4b4-629c-4d35-ae75-feb88d8f30a1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "OUT-"
+		(at 34.7 19.7 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "b90f6357-7794-43d4-99dc-14c92a22cd8e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "OUT+"
+		(at 34.8 2.6 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "43c83306-f00b-4d7d-aafe-5d3324738c71")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 2.5 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "cff43913-d7a0-4093-beef-e424cbd5fad8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 2 2)
+		(size 4 4)
+		(drill 2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "31dcf7c7-fc6c-476f-b863-fc33e22b91c7")
+	)
+	(pad "2" thru_hole circle
+		(at 2 19.1)
+		(size 4 4)
+		(drill 2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "bbe316f2-877e-4418-a67b-3806b51a2f0c")
+	)
+	(pad "3" thru_hole circle
+		(at 41.2 19.1)
+		(size 4 4)
+		(drill 2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ae80e0ab-b628-4d36-a2de-491fe656e171")
+	)
+	(pad "4" thru_hole circle
+		(at 41.2 2)
+		(size 4 4)
+		(drill 2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "278b5606-61de-4fc5-8d84-37b73223f9b5")
+	)
+	(embedded_fonts no)
+	(model "C:/Program Files/KiCad/step/User Library-BULVACK LM2596 DC-DC 1_25V-30V 3A-1.step"
+		(offset
+			(xyz 21.5 -10.5 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -0 -0 -0)
+		)
+	)
+)

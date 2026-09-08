@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>simX Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body class="bg-gray-950 text-gray-100 min-h-screen">
+
+  <!-- HEADER -->
+  <header class="bg-gray-900 border-b border-gray-800 px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+    <div class="flex items-center gap-3">
+      <h1 class="text-lg font-semibold tracking-tight">simX Dashboard</h1>
+      <span id="connBadge" class="inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full bg-red-900/50 text-red-400">
+        <span id="connDot" class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+        <span id="connText">Connecting...</span>
+      </span>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="flex bg-gray-800 rounded-md p-0.5">
+        <button onclick="setView('cards')" id="viewCards" class="px-2.5 py-1 text-xs rounded bg-gray-700 text-white">Cards</button>
+        <button onclick="setView('portgrid')" id="viewPortGrid" class="px-2.5 py-1 text-xs rounded text-gray-400">Grid</button>
+      </div>
+      <button onclick="refreshAll()" class="px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-md transition">Refresh</button>
+      <button onclick="openNetworkSettings()" class="px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-md transition" title="Settings">&#9881;</button>
+    </div>
+  </header>
+
+  <!-- SYSTEM BAR -->
+  <div class="bg-gray-900/50 border-b border-gray-800 px-6 py-2">
+    <div class="flex items-center justify-between text-xs">
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-2">
+          <span class="text-gray-500">CPU:</span>
+          <span id="sysCpu" class="text-cyan-400 font-mono">--</span>
+          <span class="text-gray-600">MHz</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-gray-500">RAM:</span>
+          <span id="sysRamUsed" class="text-emerald-400 font-mono">--</span>
+          <span class="text-gray-600">/</span>
+          <span id="sysRamTotal" class="text-gray-400 font-mono">--</span>
+          <span class="text-gray-600">KB</span>
+          <div class="w-20 h-1.5 bg-gray-700 rounded-full overflow-hidden">
+            <div id="sysRamBar" class="h-full bg-emerald-500 transition-all" style="width:0%"></div>
+          </div>
+          <span id="sysRamPct" class="text-gray-500">0%</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-gray-500">Flash:</span>
+          <span id="sysFlashUsed" class="text-amber-400 font-mono">--</span>
+          <span class="text-gray-600">/</span>
+          <span id="sysFlashTotal" class="text-gray-400 font-mono">--</span>
+          <span class="text-gray-600">KB</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-gray-500">Uptime:</span>
+          <span id="sysUptime" class="text-purple-400 font-mono">--</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 text-gray-500">
+        <span id="sysChip">--</span>
+        <span id="sysIp" class="font-mono">--</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="p-6">
+    <div id="viewCardsContainer">
+      <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </div>
+
+    <div id="viewPortGridContainer" class="hidden">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-sm font-semibold text-gray-300 tracking-wide uppercase">Port Grid</h2>
+          <p class="text-xs text-gray-500 mt-0.5">Slot 1-32 &rarr; &nbsp; Port 1-16 &darr;</p>
+        </div>
+        <div class="port-grid-legend">
+          <!-- Each swatch is the cell's fill, not its border: three of these
+               used to show the border colour and matched no cell on the grid. -->
+          <span><i style="background:#065f46"></i> Online</span>
+          <span><i style="background:#713f12"></i> Partial</span>
+          <span><i style="background:#7f1d1d"></i> Offline</span>
+          <span><i style="background:#1f3d34"></i> SIM present</span>
+          <span><i style="background:#111827"></i> Empty</span>
+          <span><i style="background:#3b82f6; box-shadow:0 0 4px #3b82f6"></i> Active slot</span>
+        </div>
+      </div>
+      <div class="overflow-x-auto pb-4">
+        <div id="portGrid" class="port-grid"></div>
+      </div>
+      <div id="portGridTooltip" class="port-grid-tooltip"></div>
+    </div>
+
+    <p id="emptyMsg" class="text-gray-500 text-center py-20">No slaves yet.</p>
+  </main>
+
+  <!-- DETAIL PANEL -->
+  <div id="overlay" class="fixed inset-0 bg-black/40 z-40 hidden" onclick="closePanel()"></div>
+  <aside id="panel" class="fixed top-0 right-0 h-full w-full max-w-lg bg-gray-900 border-l border-gray-800 z-50 slide-in flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-gray-800">
+      <h2 id="panelTitle" class="text-base font-semibold">Slave #--</h2>
+      <button onclick="closePanel()" class="text-gray-400 hover:text-white text-xl leading-none">&times;</button>
+    </div>
+    <div class="flex border-b border-gray-800 px-5 gap-1 overflow-x-auto" id="tabBar">
+      <button data-tab="status" class="tab-btn px-3 py-2 text-sm border-b-2 border-blue-500 text-blue-400 whitespace-nowrap">Status</button>
+      <button data-tab="sms" class="tab-btn px-3 py-2 text-sm border-b-2 border-transparent text-gray-400 hover:text-gray-200 whitespace-nowrap">SMS</button>
+      <button data-tab="log" class="tab-btn px-3 py-2 text-sm border-b-2 border-transparent text-gray-400 hover:text-gray-200 whitespace-nowrap">Console</button>
+      <button data-tab="reset" class="tab-btn px-3 py-2 text-sm border-b-2 border-transparent text-gray-400 hover:text-gray-200 whitespace-nowrap">Reset</button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-5 space-y-4">
+      <div id="tab-status" class="tab-content">
+        <div id="portStatusContent" class="text-sm text-gray-400">Loading...</div>
+        <div class="border-t border-gray-800 mt-4 pt-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-medium text-gray-300">SIM Slot</h3>
+            <span id="slotSwitchResult" class="text-xs"></span>
+          </div>
+          <div id="slotGrid" class="grid grid-cols-8 gap-1.5"></div>
+          <p class="text-xs text-gray-500 mt-2">Click a slot to switch to it. The modem restarts automatically.</p>
+        </div>
+      </div>
+      <div id="tab-sms" class="tab-content hidden">
+        <div id="smsList" class="space-y-3 mb-4"></div>
+        <button onclick="loadSms()" class="text-xs text-blue-400 hover:underline mb-3 block">Load messages</button>
+        <div class="space-y-2 border-t border-gray-800 pt-4">
+          <h3 class="text-sm font-medium">Send SMS</h3>
+          <input id="smsNumber" placeholder="Number" class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-sm focus:outline-none focus:border-blue-500">
+          <textarea id="smsMessage" placeholder="Message" rows="3" class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-sm focus:outline-none focus:border-blue-500 resize-none"></textarea>
+          <button onclick="sendSms()" class="px-4 py-1.5 text-sm bg-green-600 hover:bg-green-500 rounded transition">Send</button>
+          <span id="smsSendResult" class="text-xs ml-2"></span>
+        </div>
+      </div>
+      <div id="tab-log" class="tab-content hidden">
+        <div class="flex gap-2 mb-2">
+          <input id="atInput" placeholder="AT+CSQ" class="flex-1 bg-gray-800 border border-gray-700 rounded px-3 py-2 text-sm font-mono focus:outline-none focus:border-blue-500" onkeydown="if(event.key==='Enter')sendAt()">
+          <button onclick="sendAt()" class="px-4 py-2 text-sm bg-purple-600 hover:bg-purple-500 rounded transition">Send</button>
+        </div>
+        <span id="atResult" class="text-xs mb-3 block font-mono text-gray-400"></span>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs text-gray-500">Slave log</span>
+          <div class="flex items-center gap-3">
+            <button onclick="loadLog()" class="text-xs text-blue-400 hover:underline">Load</button>
+            <label class="flex items-center gap-2 text-xs text-gray-400 cursor-pointer select-none">
+              <input type="checkbox" id="logAutoRefresh" onchange="toggleLogAuto()" class="rounded">
+              Auto (2s)
+            </label>
+          </div>
+        </div>
+        <pre id="logOutput" class="bg-gray-950 border border-gray-800 rounded p-3 text-xs font-mono min-h-[200px] max-h-[60vh] overflow-y-auto whitespace-pre-wrap text-gray-300"></pre>
+      </div>
+      <div id="tab-reset" class="tab-content hidden">
+        <p class="text-sm text-gray-400 mb-4">Resets the modem. This can take a few seconds.</p>
+        <button onclick="doReset()" class="px-4 py-2 text-sm bg-red-600 hover:bg-red-500 rounded transition">Modem reset</button>
+        <span id="resetResult" class="text-xs ml-2"></span>
+        <p class="text-sm text-gray-400 mt-6 mb-2">Re-reads which slots hold a card. Cuts the active SIM for about a millisecond.</p>
+        <button onclick="rescanCards(panelAddr)" class="px-4 py-2 text-sm bg-gray-700 hover:bg-gray-600 rounded transition">Scan cards</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- NETWORK SETTINGS MODAL -->
+  <div id="netModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60">
+    <div class="bg-gray-900 border border-gray-700 rounded-lg shadow-xl w-full max-w-sm mx-4">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-gray-700">
+        <h3 class="text-sm font-semibold">Network settings</h3>
+        <button onclick="closeNetworkSettings()" class="text-gray-400 hover:text-white text-lg leading-none">&times;</button>
+      </div>
+      <div class="px-5 py-4 space-y-3">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">IP address</label>
+          <input id="netIp" type="text" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-1.5 text-sm font-mono focus:border-cyan-500 focus:outline-none" placeholder="192.168.0.20">
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Gateway</label>
+          <input id="netGw" type="text" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-1.5 text-sm font-mono focus:border-cyan-500 focus:outline-none" placeholder="192.168.0.1">
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Subnet Mask</label>
+          <input id="netSubnet" type="text" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-1.5 text-sm font-mono focus:border-cyan-500 focus:outline-none" placeholder="255.255.255.0">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">DNS 1</label>
+            <input id="netDns1" type="text" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-1.5 text-sm font-mono focus:border-cyan-500 focus:outline-none" placeholder="8.8.8.8">
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">DNS 2</label>
+            <input id="netDns2" type="text" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-1.5 text-sm font-mono focus:border-cyan-500 focus:outline-none" placeholder="8.8.4.4">
+          </div>
+        </div>
+        <div id="netStatus"></div>
+      </div>
+      <div class="px-5 py-3 border-t border-gray-700 flex justify-end gap-2">
+        <button onclick="closeNetworkSettings()" class="px-3 py-1.5 text-sm text-gray-400 hover:text-white transition">Cancel</button>
+        <button id="netSaveBtn" onclick="saveNetworkConfig()" class="px-4 py-1.5 text-sm bg-cyan-600 hover:bg-cyan-500 text-white rounded transition">Save and restart</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
